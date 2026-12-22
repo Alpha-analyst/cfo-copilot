@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFO Copilot: driver-based plans and what-if scenarios</title><meta name="description" content="Interactive five-year plans for Indian companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15181D;--ink-2:#475467;--muted:#667085;--line:#E4E7EC;--canvas:#F6F7F9;--panel:#fff;--primary:#1570EF;--primary-soft:#EAF2FE;--error:#B42318;--error-bg:#FEF3F2;--warn:#B54708;--warn-bg:#FFFAEB;--ok:#067647;--ok-bg:#ECFDF3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--primary)}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 8px}
+h2{font-size:20px;line-height:1.2;font-weight:600;margin:0}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.lede{font-size:16px;color:var(--ink-2);max-width:780px;margin:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:24px;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head p{margin:0;color:var(--muted);font-size:13px}
+.pad{padding:16px 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.kpi b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.kpi span{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--ink-2);font-size:13px;background:#FBFCFD}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--error-bg);color:var(--error)}.info{background:#F2F4F7;color:var(--ink-2)}
+.calc{font-size:13px;color:var(--ink-2)}
+.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr}
+.grid2>div{min-width:0}
+.grid2>div+div{border-left:1px solid var(--line)}
+.bar{height:10px;background:var(--primary-soft);border-radius:3px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--primary);border-radius:3px}
+.note{font-size:13px;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}.grid2>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style></head>
+<body><div class="wrap"><h1>CFO Copilot</h1>
+<p class="lede">Driver-based five-year plans for Indian companies, starting from their last reported year. Each plan starts from the company's own
+record (growth, cost structure, working capital, capex, financing cost), and every driver can be moved in the browser to see the effect on
+profit, cash, debt and covenants, with plain-language notes.</p>
+<section class="panel"><div class="panel-head"><h2>Companies</h2><p>Base-case plan on the company's own record. Open one to plan.</p></div>
+<div class="scroll"><table><thead><tr><th class="">Company</th><th class="n">Last-year sales</th><th class="n">Base growth</th><th class="n">Working capital</th><th class="n">Year-5 net profit</th><th class="n">Year-5 net debt</th><th class="n">Fixed-cost base</th></tr></thead><tbody><tr><td class=""><a href="KAJARIACER.html"><b>Kajaria Ceramics Ltd</b></a><br><span class="muted">Tiles</span></td><td class="n">₹4,830 cr</td><td class="n">3.3%</td><td class="n">38 days</td><td class="n">₹558 cr</td><td class="n">−₹857 cr</td><td class="n">no fixed base visible</td></tr><tr><td class=""><a href="CERA.html"><b>Cera Sanitaryware Ltd</b></a><br><span class="muted">Sanitaryware</span></td><td class="n">₹1,926 cr</td><td class="n">10.0%</td><td class="n">59 days</td><td class="n">₹370 cr</td><td class="n">−₹1,505 cr</td><td class="n">yes</td></tr><tr><td class=""><a href="SOMANYCERA.html"><b>Somany Ceramics Ltd</b></a><br><span class="muted">Tiles</span></td><td class="n">₹2,790 cr</td><td class="n">4.0%</td><td class="n">-40 days</td><td class="n">₹141 cr</td><td class="n">−₹164 cr</td><td class="n">no fixed base visible</td></tr><tr><td class=""><a href="CENTURYPLY.html"><b>Century Plyboards (India) Ltd</b></a><br><span class="muted">Wood panels</span></td><td class="n">₹5,397 cr</td><td class="n">14.0%</td><td class="n">87 days</td><td class="n">₹377 cr</td><td class="n">₹4,873 cr</td><td class="n">no fixed base visible</td></tr><tr><td class=""><a href="KEC.html"><b>KEC International Ltd</b></a><br><span class="muted">EPC (power transmission)</span></td><td class="n">₹23,506 cr</td><td class="n">10.8%</td><td class="n">200 days</td><td class="n">₹808 cr</td><td class="n">₹11,408 cr</td><td class="n">no fixed base visible</td></tr><tr><td class=""><a href="KPIL.html"><b>Kalpataru Projects International Ltd</b></a><br><span class="muted">EPC (power transmission)</span></td><td class="n">₹27,143 cr</td><td class="n">18.4%</td><td class="n">84 days</td><td class="n">₹3,286 cr</td><td class="n">₹4,164 cr</td><td class="n">no fixed base visible</td></tr></tbody></table></div></section>
+<section class="panel"><div class="pad note">The base case simply carries each company's recent record forward. It is a starting point for planning,
+not a forecast. "Working capital" is what the last five years of cash flow absorbed per rupee of extra sales, in days of sales.</div></section><footer>Base-year figures: Screener.in annual tables (compiled from company filings). Drivers start at each company's own recent record; projections are a planning tool, not a forecast or advice. <a href="https://github.com/Alpha-analyst/cfo-copilot">github.com/Alpha-analyst/cfo-copilot</a></footer></div></body></html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somany Ceramics Ltd: CFO Copilot plan</title><meta name="description" content="Driver-based plan and what-if scenarios for Somany Ceramics Ltd.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15181D;--ink-2:#475467;--muted:#667085;--line:#E4E7EC;--canvas:#F6F7F9;--panel:#fff;--primary:#1570EF;--primary-soft:#EAF2FE;--error:#B42318;--error-bg:#FEF3F2;--warn:#B54708;--warn-bg:#FFFAEB;--ok:#067647;--ok-bg:#ECFDF3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--primary)}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 8px}
+h2{font-size:20px;line-height:1.2;font-weight:600;margin:0}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.lede{font-size:16px;color:var(--ink-2);max-width:780px;margin:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:24px;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head p{margin:0;color:var(--muted);font-size:13px}
+.pad{padding:16px 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.kpi b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.kpi span{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--ink-2);font-size:13px;background:#FBFCFD}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--error-bg);color:var(--error)}.info{background:#F2F4F7;color:var(--ink-2)}
+.calc{font-size:13px;color:var(--ink-2)}
+.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr}
+.grid2>div{min-width:0}
+.grid2>div+div{border-left:1px solid var(--line)}
+.bar{height:10px;background:var(--primary-soft);border-radius:3px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--primary);border-radius:3px}
+.note{font-size:13px;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}.grid2>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:16px}
+.drv{display:block;padding:10px 16px;border-bottom:1px solid var(--line)}
+.drv span{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.drv b{color:var(--ink);font-weight:600}
+.drv input{width:100%;accent-color:var(--primary)}
+.scen{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+button.sc{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+button.sc[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+button.sc:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.notes li{margin:4px 0}
+svg text{font:12px "Instrument Sans",system-ui,sans-serif;fill:var(--muted)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}}
+</style></head><body><div class="wrap">
+<div class="crumb"><a href="index.html">CFO Copilot</a> / SOMANYCERA</div>
+<h1>Somany Ceramics Ltd: five-year plan</h1>
+<p class="lede">Starts from FY2026 reported figures. Move a driver or pick a scenario; the plan, chart and notes update at once.</p>
+<div class="layout" style="margin-top:24px">
+<aside class="panel side" style="margin-top:0"><div class="panel-head"><h2>Drivers</h2></div>
+<div class="scen" role="group" aria-label="Scenario"><button class="sc" data-s="Base">Base</button><button class="sc" data-s="Upside">Upside</button><button class="sc" data-s="Downside">Downside</button><button class="sc" data-s="Stress">Stress</button></div>
+<label class="drv"><span>Revenue growth <b id="v_growth"></b></span>
+      <input type="range" id="s_growth" min="-0.2" max="0.4" step="0.005" data-kind="pct"></label><label class="drv"><span>Fixed share of costs <b id="v_fixed_share"></b></span>
+      <input type="range" id="s_fixed_share" min="0" max="0.6" step="0.01" data-kind="pct"></label><label class="drv"><span>Fixed-cost inflation <b id="v_fixed_inflation"></b></span>
+      <input type="range" id="s_fixed_inflation" min="0" max="0.15" step="0.005" data-kind="pct"></label><label class="drv"><span>Working capital (days of extra sales) <b id="v_wc_days"></b></span>
+      <input type="range" id="s_wc_days" min="-60" max="365" step="5" data-kind="days"></label><label class="drv"><span>Capex (% of sales) <b id="v_capex_pct"></b></span>
+      <input type="range" id="s_capex_pct" min="0" max="0.2" step="0.0025" data-kind="pct"></label><label class="drv"><span>Interest rate on debt <b id="v_interest_rate"></b></span>
+      <input type="range" id="s_interest_rate" min="0.04" max="0.25" step="0.0025" data-kind="pct"></label><label class="drv"><span>Dividend payout <b id="v_payout"></b></span>
+      <input type="range" id="s_payout" min="0" max="1" step="0.05" data-kind="pct"></label><label class="drv"><span>Variable-cost change (points of sales) <b id="v_margin_shift"></b></span>
+      <input type="range" id="s_margin_shift" min="-0.05" max="0.08" step="0.0025" data-kind="pts"></label><div class="pad"><button class="sc" id="reset">Reset to company record</button></div></aside>
+<main>
+<section class="panel" style="margin-top:0"><div class="kpis" id="kpis"></div></section>
+<section class="panel"><div class="panel-head"><h2>Copilot notes</h2><p>Read from the plan as it stands</p></div><div class="pad"><ul class="notes" id="notes" style="margin:0;padding-left:18px"></ul></div></section>
+<section class="panel"><div class="panel-head"><h2>Net profit and net debt</h2><p>₹ crore · history (grey) and plan</p></div><div class="pad"><svg id="chart" viewBox="0 0 760 260" width="100%" role="img" aria-label="Net profit and net debt by year"></svg></div></section>
+<section class="panel"><div class="panel-head"><h2>Plan</h2><p>₹ crore</p></div><div class="scroll" id="plan"></div></section>
+<section class="panel"><div class="panel-head"><h2>What matters most</h2><p>Change in FY2029 net profit when one driver moves (base drivers)</p></div>
+<div class="scroll"><table><thead><tr><th>Driver</th><th class="n" style="text-align:center">red: driver lower · green: driver higher</th><th class="n">lower / higher</th></tr></thead><tbody><tr><td>Variable cost ±1 point of sales</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:50.0%;width:50.0%;background:var(--ok);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:0.0%;width:50.0%;background:var(--error);border-radius:2px"></i></div></td>
+      <td class="n">₹24 cr / −₹24 cr</td></tr><tr><td>Revenue growth ±2 points</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:24.6%;width:25.4%;background:var(--error);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:50.0%;width:26.3%;background:var(--ok);border-radius:2px"></i></div></td>
+      <td class="n">−₹12 cr / ₹13 cr</td></tr><tr><td>Capex ±1 point of sales</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:50.0%;width:19.0%;background:var(--ok);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:31.0%;width:19.0%;background:var(--error);border-radius:2px"></i></div></td>
+      <td class="n">₹9 cr / −₹9 cr</td></tr><tr><td>Interest rate ±2 points</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:50.0%;width:6.4%;background:var(--ok);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:43.2%;width:6.8%;background:var(--error);border-radius:2px"></i></div></td>
+      <td class="n">₹3 cr / −₹3 cr</td></tr><tr><td>Working capital ±15 days</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:50.0%;width:1.8%;background:var(--ok);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:48.2%;width:1.8%;background:var(--error);border-radius:2px"></i></div></td>
+      <td class="n">₹1 cr / −₹1 cr</td></tr><tr><td>Fixed-cost inflation ±3 points</td><td style="width:50%"><div style="position:relative;height:14px">
+      <i style="position:absolute;left:50%;width:1px;top:-2px;bottom:-2px;background:var(--line)"></i>
+      <i style="position:absolute;top:2px;height:10px;left:50.0%;width:0.0%;background:var(--ok);border-radius:2px"></i><i style="position:absolute;top:2px;height:10px;left:50.0%;width:0.0%;background:var(--ok);border-radius:2px"></i></div></td>
+      <td class="n">₹0 cr / ₹0 cr</td></tr></tbody></table></div></section>
+<section class="panel"><div class="grid2"><div class="pad"><h3>Cost structure</h3><p class="calc" style="margin:0">Over FY2015-FY2026 this company's costs rose at least as fast as its sales, so annual figures show no fixed-cost base (all costs treated as variable (the fitted split was not sensible)). Use the fixed-cost slider to explore operating leverage.</p>
+<p class="calc">Break-even sales next year: ₹1,737 cr (FY2026 sales ₹2,790 cr). Operating leverage: 1.00x.</p></div>
+<div><div class="panel-head"><h3 style="margin:0">Recent history</h3></div><div class="scroll"><table><thead><tr><th class="">FY</th><th class="n">Sales</th><th class="n">Net profit</th><th class="n">Borrowings</th></tr></thead><tbody><tr><td class="">2021</td><td class="n">₹1,651 cr</td><td class="n">₹61 cr</td><td class="n">₹460 cr</td></tr><tr><td class="">2022</td><td class="n">₹2,095 cr</td><td class="n">₹93 cr</td><td class="n">₹512 cr</td></tr><tr><td class="">2023</td><td class="n">₹2,479 cr</td><td class="n">₹67 cr</td><td class="n">₹534 cr</td></tr><tr><td class="">2024</td><td class="n">₹2,605 cr</td><td class="n">₹99 cr</td><td class="n">₹378 cr</td></tr><tr><td class="">2025</td><td class="n">₹2,659 cr</td><td class="n">₹58 cr</td><td class="n">₹360 cr</td></tr><tr><td class="">2026</td><td class="n">₹2,790 cr</td><td class="n">₹74 cr</td><td class="n">₹374 cr</td></tr></tbody></table></div></div></div></section>
+<section class="panel"><div class="pad note">How the plan works: expenses = fixed costs (rising with inflation) + variable cost × sales. Depreciation is a share of
+opening fixed assets; capex adds to them. Working capital grows with sales at the days shown, which start at what the last five years of
+cash flow absorbed per rupee of extra sales. Surplus cash repays debt first, then builds cash; a shortfall is borrowed. Interest is charged
+on opening debt. Starting drivers come from the company's own record; change them to plan.</div></section>
+</main></div><footer>Base-year figures: Screener.in annual tables (compiled from company filings). Drivers start at each company's own recent record; projections are a planning tool, not a forecast or advice. <a href="https://github.com/Alpha-analyst/cfo-copilot">github.com/Alpha-analyst/cfo-copilot</a></footer></div>
+<script id="data" type="application/json">{"symbol": "SOMANYCERA", "name": "Somany Ceramics Ltd", "sector": "Tiles", "last": 2026, "base": {"sales": 2790.0, "expenses": 2532.0, "fixed_assets": 1110.0, "borrowings": 374.0, "investments": 16.0, "last": 2026, "net_profit": 74.0, "ebitda": 258.0}, "drivers": {"growth": 0.040181739695360215, "variable_cost": 0.9075268817204301, "fixed_cost": 0.0, "fixed_inflation": 0.05, "dep_rate": 0.1006585136406397, "capex_pct": 0.03116463868885026, "wc_days": -40.0, "interest_rate": 0.1307901907356948, "tax_rate": 0.32, "payout": 0.25, "years": 5}, "fit": {"method": "all costs treated as variable (the fitted split was not sensible)", "r2": 0.9448646219158626, "fixed": 0.0, "variable": 0.9075268817204301}, "scenarios": {"Base": {}, "Upside": {"growth": 0.03, "variable_cost": -0.01}, "Downside": {"growth": -0.05, "variable_cost": 0.02}, "Stress": {"growth": -0.1, "variable_cost": 0.04, "interest_rate": 0.02}}, "history": [{"year": 2021, "sales": 1651.0, "net_profit": 61.0, "borrowings": 460.0}, {"year": 2022, "sales": 2095.0, "net_profit": 93.0, "borrowings": 512.0}, {"year": 2023, "sales": 2479.0, "net_profit": 67.0, "borrowings": 534.0}, {"year": 2024, "sales": 2605.0, "net_profit": 99.0, "borrowings": 378.0}, {"year": 2025, "sales": 2659.0, "net_profit": 58.0, "borrowings": 360.0}, {"year": 2026, "sales": 2790.0, "net_profit": 74.0, "borrowings": 374.0}]}</script>
+<script>// Same arithmetic as cfocopilot/plan.py `project`, so the page can recalculate as drivers move.
+// tests/test_cfo.py runs this file in a browser and checks it against the Python result.
+function project(base, d) {
+  let sales = base.sales, fixed = d.fixed_cost;
+  let fa = base.fixed_assets, debt = base.borrowings, cash = base.investments;
+  let wc = sales * d.wc_days / 365;
+  const rows = [];
+  for (let t = 1; t <= d.years; t++) {
+    sales = sales * (1 + d.growth);
+    fixed = fixed * (1 + d.fixed_inflation);
+    const expenses = fixed + d.variable_cost * sales;
+    const ebitda = sales - expenses;
+    const dep = fa * d.dep_rate;
+    const interest = debt * d.interest_rate;
+    const pbt = ebitda - dep - interest;
+    const tax = pbt > 0 ? pbt * d.tax_rate : 0;
+    const np = pbt - tax;
+    const newWc = sales * d.wc_days / 365;
+    const capex = sales * d.capex_pct;
+    const cfo = ebitda - tax - (newWc - wc);
+    const dividends = np > 0 ? np * d.payout : 0;
+    const free = cfo - capex - interest - dividends;
+    if (free >= 0) {
+      const repay = Math.min(free, debt);
+      debt -= repay;
+      cash += free - repay;
+    } else {
+      const fromCash = Math.min(cash, -free);
+      cash -= fromCash;
+      debt += -free - fromCash;
+    }
+    fa = fa + capex - dep;
+    wc = newWc;
+    rows.push({year: base.last + t, sales, expenses, ebitda, margin: ebitda / sales, dep, interest, pbt, tax, net_profit: np, cfo, capex,
+               dividends, free_cash: free, debt, cash, net_debt: debt - cash,
+               net_debt_ebitda: ebitda > 0 ? (debt - cash) / ebitda : null, interest_cover: interest > 0 ? ebitda / interest : null});
+  }
+  return rows;
+}
+if (typeof module !== "undefined") module.exports = { project };
+</script>
+<script>
+const P = JSON.parse(document.getElementById('data').textContent);
+const B = P.base, D0 = P.drivers;
+const cr = v => (v < 0 ? '−' : '') + '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN') + ' cr';
+const pc = v => (v * 100).toFixed(1) + '%';
+const baseShare = D0.fixed_cost / B.expenses;
+let st;
+function reset(scen) {
+  st = {growth: D0.growth, fixed_share: baseShare, fixed_inflation: D0.fixed_inflation, wc_days: D0.wc_days, capex_pct: D0.capex_pct,
+        interest_rate: D0.interest_rate, payout: D0.payout, margin_shift: 0};
+  const s = P.scenarios[scen] || {};
+  if (s.growth) st.growth += s.growth;
+  if (s.variable_cost) st.margin_shift += s.variable_cost;
+  if (s.interest_rate) st.interest_rate += s.interest_rate;
+  document.querySelectorAll('button.sc[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === scen));
+  for (const k in st) document.getElementById('s_' + k).value = st[k];
+  run();
+}
+function drivers() {
+  const fixed = st.fixed_share * B.expenses;
+  const variable = (B.expenses - fixed) / B.sales + st.margin_shift;
+  return Object.assign({}, D0, {growth: st.growth, fixed_cost: fixed, variable_cost: variable, fixed_inflation: st.fixed_inflation,
+    wc_days: st.wc_days, capex_pct: st.capex_pct, interest_rate: st.interest_rate, payout: st.payout});
+}
+function run() {
+  for (const k in st) {
+    const el = document.getElementById('s_' + k), v = st[k];
+    document.getElementById('v_' + k).textContent = el.dataset.kind === 'days' ? Math.round(v) + ' days' : (el.dataset.kind === 'pts' ? (v >= 0 ? '+' : '') + (v * 100).toFixed(2) + ' pts' : pc(v));
+  }
+  const rows = project(B, drivers()), last = rows[rows.length - 1];
+  const peak = rows.reduce((a, r) => r.net_debt > a.net_debt ? r : a, rows[0]);
+  const minCov = rows.filter(r => r.interest_cover !== null).reduce((a, r) => a === null || r.interest_cover < a.interest_cover ? r : a, null);
+  document.getElementById('kpis').innerHTML = [
+    [cr(last.sales), 'FY' + last.year + ' sales'], [cr(last.net_profit), 'FY' + last.year + ' net profit'],
+    [pc(last.margin), 'EBITDA margin'], [cr(last.net_debt), 'net debt at FY' + last.year],
+    [minCov ? minCov.interest_cover.toFixed(1) + 'x' : 'no debt', 'lowest interest cover']].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const notes = [];
+  const rate = (B.net_profit > 0 && last.net_profit > 0) ? ` (${((Math.pow(last.net_profit / B.net_profit, 1 / rows.length) - 1) * 100).toFixed(1)}% a year)` : '';
+  notes.push(`Net profit goes from ${cr(B.net_profit)} in FY${B.last} to ${cr(last.net_profit)} in FY${last.year}${rate} on ${pc(st.growth)} revenue growth.`);
+  if (peak.net_debt > 0) notes.push(`Net debt peaks at ${cr(peak.net_debt)} in FY${peak.year}${peak.net_debt_ebitda !== null ? `, ${peak.net_debt_ebitda.toFixed(1)}x EBITDA` : ''}.`);
+  else notes.push(`The plan stays net cash every year; by FY${last.year} cash exceeds debt by ${cr(-last.net_debt)}.`);
+  const weak = rows.find(r => r.interest_cover !== null && r.interest_cover < 2);
+  if (weak) notes.push(`Interest cover falls to ${weak.interest_cover.toFixed(1)}x in FY${weak.year}, below the 2x a lender would usually require.`);
+  const lev = rows.find(r => r.net_debt_ebitda !== null && r.net_debt_ebitda > 3);
+  if (lev) notes.push(`Net debt passes 3x EBITDA in FY${lev.year}: plan for a covenant waiver or new equity before then.`);
+  const loss = rows.find(r => r.net_profit < 0);
+  if (loss) notes.push(`The company makes a loss in FY${loss.year}.`);
+  const neg = rows.filter(r => r.free_cash < 0);
+  if (neg.length) notes.push(`Free cash flow after interest and dividends is negative in ${neg.length} of ${rows.length} years (working capital and capex outrun profit).`);
+  const share = drivers().fixed_cost / (B.expenses);
+  if (share > 0.05) notes.push(`With ${pc(share)} of costs fixed, a 1% change in sales moves EBITDA by about ${(B.sales * (1 - drivers().variable_cost) / (B.sales - B.expenses) ).toFixed(1)}%.`);
+  document.getElementById('notes').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+  const lines = [['Sales', 'sales'], ['EBITDA', 'ebitda'], ['EBITDA margin', 'margin', 'p'], ['Depreciation', 'dep'], ['Interest', 'interest'], ['Tax', 'tax'],
+                 ['Net profit', 'net_profit'], ['Operating cash flow', 'cfo'], ['Capex', 'capex'], ['Dividends', 'dividends'], ['Free cash after interest and dividends', 'free_cash'],
+                 ['Debt', 'debt'], ['Cash and investments', 'cash'], ['Net debt / EBITDA', 'net_debt_ebitda', 'x'], ['Interest cover', 'interest_cover', 'x']];
+  document.getElementById('plan').innerHTML = '<table><thead><tr><th></th>' + rows.map(r => `<th class="n">FY${r.year}</th>`).join('') + '</tr></thead><tbody>' +
+    lines.map(([l, k, f]) => `<tr><td>${l}</td>` + rows.map(r => `<td class="n">${r[k] === null ? '–' : f === 'p' ? pc(r[k]) : f === 'x' ? r[k].toFixed(2) + 'x' : cr(r[k])}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  chart(rows);
+}
+function chart(rows) {
+  const H = P.history.map(h => ({year: h.year, np: h.net_profit, nd: null})), F = rows.map(r => ({year: r.year, np: r.net_profit, nd: r.net_debt}));
+  const all = H.concat(F), vals = all.flatMap(p => [p.np, p.nd]).filter(v => v !== null);
+  const lo = Math.min(0, ...vals), hi = Math.max(...vals) || 1, W = 760, Hh = 260, L = 64, R = 12, T = 12, Bm = 28;
+  const x = i => L + i * (W - L - R) / (all.length - 1), y = v => T + (hi - v) * (Hh - T - Bm) / (hi - lo);
+  const path = (pts, key) => pts.map((p, i) => p[key] === null ? '' : `${i === 0 || pts[i - 1][key] === null ? 'M' : 'L'}${x(p.i).toFixed(1)},${y(p[key]).toFixed(1)}`).join('');
+  all.forEach((p, i) => p.i = i);
+  let s = `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#E4E7EC"/>`;
+  [lo, (lo + hi) / 2, hi].forEach(v => s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v).toLocaleString('en-IN')}</text>`);
+  all.forEach((p, i) => { if (i % 2 === 0 || i === all.length - 1) s += `<text x="${x(i)}" y="${Hh - 8}" text-anchor="middle">FY${String(p.year).slice(2)}</text>`; });
+  s += `<rect x="${x(H.length - 1)}" y="${T}" width="${x(all.length - 1) - x(H.length - 1)}" height="${Hh - T - Bm}" fill="#F6F7F9"/>`;
+  s += `<path d="${path(all.slice(0, H.length), 'np')}" fill="none" stroke="#98A2B3" stroke-width="2"/>`;
+  s += `<path d="${path(all.slice(H.length - 1), 'np')}" fill="none" stroke="#1570EF" stroke-width="2.5"/>`;
+  s += `<path d="${path(all.slice(H.length), 'nd')}" fill="none" stroke="#B42318" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  s += `<text x="${L + 8}" y="${T + 14}" fill="#1570EF">— Net profit</text><text x="${L + 110}" y="${T + 14}" fill="#B42318">- - Net debt (plan)</text>`;
+  document.getElementById('chart').innerHTML = s;
+}
+document.querySelectorAll('input[type=range]').forEach(el => el.addEventListener('input', () => { st[el.id.slice(2)] = parseFloat(el.value);
+  document.querySelectorAll('button.sc[data-s]').forEach(b => b.setAttribute('aria-pressed', false)); run(); }));
+document.querySelectorAll('button.sc[data-s]').forEach(b => b.addEventListener('click', () => reset(b.dataset.s)));
+document.getElementById('reset').addEventListener('click', () => reset('Base'));
+reset('Base');
+</script></body></html>
